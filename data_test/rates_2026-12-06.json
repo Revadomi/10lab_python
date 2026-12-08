@@ -1,0 +1,322 @@
+[
+  {
+    "r030": 840,
+    "txt": "Долар США",
+    "rate": 41.59808,
+    "cc": "USD",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 978,
+    "txt": "Євро",
+    "rate": 44.05561,
+    "cc": "EUR",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 826,
+    "txt": "Фунт стерлінгів",
+    "rate": 52.81369,
+    "cc": "GBP",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 985,
+    "txt": "Злотий",
+    "rate": 10.24315,
+    "cc": "PLN",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 756,
+    "txt": "Швейцарський франк",
+    "rate": 46.92525,
+    "cc": "CHF",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 124,
+    "txt": "Канадський долар",
+    "rate": 29.11155,
+    "cc": "CAD",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 392,
+    "txt": "Єна",
+    "rate": 0.27913,
+    "cc": "JPY",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 156,
+    "txt": "Юань Женьміньбі",
+    "rate": 5.82292,
+    "cc": "CNY",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 203,
+    "txt": "Чеська крона",
+    "rate": 1.74091,
+    "cc": "CZK",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 36,
+    "txt": "Австралійський долар",
+    "rate": 26.96686,
+    "cc": "AUD",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 946,
+    "txt": "Румунський лей",
+    "rate": 8.91932,
+    "cc": "RON",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 752,
+    "txt": "Шведська крона",
+    "rate": 3.87589,
+    "cc": "SEK",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 578,
+    "txt": "Норвезька крона",
+    "rate": 3.7817,
+    "cc": "NOK",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 208,
+    "txt": "Данська крона",
+    "rate": 5.90486,
+    "cc": "DKK",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 348,
+    "txt": "Угорський форинт",
+    "rate": 0.11041,
+    "cc": "HUF",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 949,
+    "txt": "Турецька ліра",
+    "rate": 1.19851,
+    "cc": "TRY",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 702,
+    "txt": "Сінгапурський долар",
+    "rate": 31.04653,
+    "cc": "SGD",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 554,
+    "txt": "Новозеландський долар",
+    "rate": 24.7245,
+    "cc": "NZD",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 344,
+    "txt": "Гонконгський долар",
+    "rate": 5.26058,
+    "cc": "HKD",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 410,
+    "txt": "Південнокорейська вона",
+    "rate": 0.02994,
+    "cc": "KRW",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 356,
+    "txt": "Індійська рупія",
+    "rate": 0.50232,
+    "cc": "INR",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 360,
+    "txt": "Індонезійська рупія",
+    "rate": 0.00258,
+    "cc": "IDR",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 458,
+    "txt": "Малайзійський рингіт",
+    "rate": 9.44393,
+    "cc": "MYR",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 764,
+    "txt": "Таїландський бат",
+    "rate": 1.20063,
+    "cc": "THB",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 376,
+    "txt": "Новий ізраїльський шекель",
+    "rate": 11.46536,
+    "cc": "ILS",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 784,
+    "txt": "Дирхам ОАЕ",
+    "rate": 11.25483,
+    "cc": "AED",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 682,
+    "txt": "Саудівський ріал",
+    "rate": 11.05375,
+    "cc": "SAR",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 414,
+    "txt": "Кувейтський динар",
+    "rate": 134.30694,
+    "cc": "KWD",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 48,
+    "txt": "Бахрейнський динар",
+    "rate": 108.91913,
+    "cc": "BHD",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 634,
+    "txt": "Катарський ріал",
+    "rate": 11.31488,
+    "cc": "QAR",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 710,
+    "txt": "Південноафриканський ранд",
+    "rate": 2.27812,
+    "cc": "ZAR",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 484,
+    "txt": "Мексиканське песо",
+    "rate": 2.38603,
+    "cc": "MXN",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 986,
+    "txt": "Бразильський реал",
+    "rate": 7.18031,
+    "cc": "BRL",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 818,
+    "txt": "Єгипетський фунт",
+    "rate": 0.85559,
+    "cc": "EGP",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 981,
+    "txt": "Грузинський ларі",
+    "rate": 14.9917,
+    "cc": "GEL",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 498,
+    "txt": "Молдовський лей",
+    "rate": 2.297,
+    "cc": "MDL",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 352,
+    "txt": "Ісландська крона",
+    "rate": 0.29809,
+    "cc": "ISK",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 941,
+    "txt": "Сербський динар",
+    "rate": 0.37891,
+    "cc": "RSD",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 608,
+    "txt": "Філіппінське песо",
+    "rate": 0.71796,
+    "cc": "PHP",
+    "exchangedate": "06.12.2026",
+    "special": null
+  },
+  {
+    "r030": 704,
+    "txt": "В'єтнамський донг",
+    "rate": 0.00171,
+    "cc": "VND",
+    "exchangedate": "06.12.2026",
+    "special": null
+  }
+]

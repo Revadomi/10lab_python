@@ -56,6 +56,12 @@ class App:
 
         file_menu = tk.Menu(menu_bar, tearoff=False)
         file_menu.add_command(label="Оновити список", command=self.refresh_files)
+        file_menu.add_command(
+            label=f"Режим роботи: {'демо-режим' if self.demo_mode else 'calc'}",
+            state="disabled",
+        )
+        self.file_menu = file_menu
+        self.mode_menu_index = file_menu.index("end")
         file_menu.add_separator()
         file_menu.add_command(label="Вийти", command=self._close_window)
         menu_bar.add_cascade(label="Файл", menu=file_menu)
@@ -284,6 +290,9 @@ class App:
 
         latest_date = dates[0] if dates else "немає"
         mode = "демо-режим" if self.demo_mode else "calc"
+        self.file_menu.entryconfigure(
+            self.mode_menu_index, label=f"Режим роботи: {mode}"
+        )
         self.status_var.set(
             f"Файлів: {len(dates)} | Остання дата: {latest_date} | Режим: {mode}"
         )
@@ -304,16 +313,14 @@ class App:
 
     # Формує список валют з найновішого коректного файла.
     def _load_currency_codes(self, preferred_code: str = "") -> None:
-        codes: list[str] = []
-        if self.rate_files:
-            latest_data = self.data_by_path.get(self.rate_files[0][1], [])
-            codes = sorted(
-                {
-                    str(item.get("cc", "")).upper()
-                    for item in latest_data
-                    if item.get("cc")
-                }
-            )
+        codes = sorted(
+            {
+                str(item.get("cc", "")).upper()
+                for _date_text, path in self.rate_files
+                for item in self.data_by_path.get(path, [])
+                if item.get("cc")
+            }
+        )
         self.currency_combo.configure(values=codes)
         if preferred_code in codes:
             selected = preferred_code
@@ -596,11 +603,18 @@ class App:
                 fill="black",
             )
             return
+        canvas.create_text(
+            right,
+            8,
+            text=f"Днів із даними: {len(points)}",
+            anchor="ne",
+            fill="black",
+        )
         if not points:
             canvas.create_text(
                 width // 2,
                 height // 2,
-                text="Немає даних для побудови графіка.",
+                text="Немає даних для побудови графіка (0 днів).",
                 fill="black",
             )
             return
@@ -707,6 +721,10 @@ class App:
 
     # Відхиляє задачі без двох коректних дат і запускає обчислення у фоні.
     def run_calculation(self, operation: str) -> None:
+        if self._calculating:
+            return
+        self._clear_results()
+        self.notebook.select(self.results_frame)
         if len(self.rate_files) < 2:
             messagebox.showinfo(
                 "Недостатньо даних",
@@ -721,8 +739,6 @@ class App:
                 "У файлах даних немає кодів валют для обчислення.",
                 parent=self.root,
             )
-            return
-        if self._calculating:
             return
 
         self._calculating = True
@@ -747,7 +763,26 @@ class App:
                 lambda: self._finish_calculation(operation, result, error_text),
             )
 
-        threading.Thread(target=worker, daemon=True).start()
+        try:
+            threading.Thread(target=worker, daemon=True).start()
+        except RuntimeError as error:
+            self._calculating = False
+            for button in self.result_buttons:
+                button.configure(state="normal")
+            messagebox.showerror(
+                "Помилка обчислення",
+                f"Не вдалося запустити фонове обчислення: {error}",
+                parent=self.root,
+            )
+
+    def _clear_results(self) -> None:
+        """Очищає результат попередньої задачі перед новим запуском."""
+        self._set_result_text("")
+        self.top_frame.pack_forget()
+        self.result_text.pack(fill="both", expand=True, pady=(4, 0))
+        for tree in self.top_trees.values():
+            for row_id in tree.get_children():
+                tree.delete(row_id)
 
     def _finish_calculation(
         self,
@@ -831,9 +866,9 @@ class App:
                 return {
                     "cc": code,
                     "days": len(observations),
-                    "avg": sum(values) / len(values),
-                    "min": min_rate,
-                    "max": max_rate,
+                    "avg": round(sum(values) / len(values), 4),
+                    "min": round(min_rate, 4),
+                    "max": round(max_rate, 4),
                     "min_date": min_date,
                     "max_date": max_date,
                 }
@@ -847,9 +882,9 @@ class App:
                 "cc": code,
                 "from_date": from_date,
                 "to_date": to_date,
-                "from_rate": from_rate,
-                "to_rate": to_rate,
-                "change_pct": (to_rate - from_rate) / from_rate * 100,
+                "from_rate": round(from_rate, 4),
+                "to_rate": round(to_rate, 4),
+                "change_pct": round((to_rate - from_rate) / from_rate * 100, 2),
             }
 
         if operation == "top":
@@ -858,8 +893,15 @@ class App:
             first = self._rates_by_code(first_records)
             last = self._rates_by_code(last_records)
             changes = [
-                {"cc": currency, "change_pct": (last[currency] - first[currency])
-                 / first[currency] * 100}
+                {
+                    "cc": currency,
+                    "change_pct": round(
+                        (last[currency] - first[currency])
+                        / first[currency]
+                        * 100,
+                        2,
+                    ),
+                }
                 for currency in first.keys() & last.keys()
                 if first[currency] != 0
             ]
