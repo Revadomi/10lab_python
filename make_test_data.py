@@ -86,7 +86,6 @@ def main() -> None:
                     "rate": round(rates[code], 5),
                     "cc": code,
                     "exchangedate": current_date.strftime("%d.%m.%Y"),
-                    "special": None,
                 }
             )
 
